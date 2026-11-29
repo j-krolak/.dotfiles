@@ -52,22 +52,6 @@ if status is-interactive
 
     starship init fish | source
 
-    # Blank line between commands, but not before the first prompt. fish redraws the
-    # prompt several times at startup, so a flag set inside fish_prompt is unreliable.
-    function __mark_cmd_ran --on-event fish_postexec
-        if string match -qr '^(clear|reset)(\s|$)' -- "$argv"
-            set -e __cmd_ran
-        else
-            set -g __cmd_ran 1
-        end
-    end
-    bind \cl 'set -e __cmd_ran; commandline -f clear-screen'
-    functions -c fish_prompt __prompt_inner
-    function fish_prompt
-        set -q __cmd_ran; and echo
-        __prompt_inner
-    end
-
     zoxide init fish | source
     fnm env --use-on-cd --shell fish | source
 

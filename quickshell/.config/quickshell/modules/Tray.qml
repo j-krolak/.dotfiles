@@ -18,7 +18,9 @@ Row {
 
             // wayscriber ships an icon that doesn't exist in the theme -> placeholder checkerboard
             visible: modelData.id !== "wayscriber"
-            width: visible ? Theme.fontSize + 2 : 0
+            // Same slot as StatusItem (icon + modulePadding each side), so tray
+            // icons sit at the same pitch as volume/network/etc.
+            width: visible ? Theme.fontSize + Theme.modulePadding * 2 : 0
             height: Theme.fontSize + 7
 
             Image {
