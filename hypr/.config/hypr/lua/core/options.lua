@@ -6,14 +6,14 @@ hl.config({
   general = {
     gaps_in       = 5,
     gaps_out      = 10,
-    border_size   = 0,
+    border_size   = 1,
 
     layout        = "dwindle",
     allow_tearing = false,
 
     col           = {
-      active_border   = "#2a2b2c",
-      inactive_border = "#2a2b2c",
+      active_border   = "rgb(3994bc)",
+      inactive_border = "rgba(00000000)",
     },
   },
 
@@ -42,7 +42,7 @@ hl.config({
       noise             = 0.02,
       brightness        = 1.0,
       new_optimizations = true,
-      ignore_opacity    = false,
+      ignore_opacity    = true,
     },
   },
 

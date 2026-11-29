@@ -38,7 +38,6 @@ ShellRoot {
   NotificationPopups {}
   Calendar {}
   AgentsPanel {}
-  MarketsPanel {}
   WallpaperPickerOverview {}
   BatteryOverview {}
   PowerOverview {}

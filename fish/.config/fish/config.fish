@@ -72,5 +72,6 @@ if status is-interactive
     fnm env --use-on-cd --shell fish | source
 
     test -f /opt/miniconda3/etc/fish/conf.d/conda.fish; and source /opt/miniconda3/etc/fish/conf.d/conda.fish
+
 end
 

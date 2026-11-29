@@ -9,6 +9,19 @@ hl.layer_rule({
     no_anim = true,
 })
 
+-- grim captures right after slurp/hyprpicker exit; with layersOut their
+-- overlays (dim + selection box, frozen frame) are still fading out and
+-- end up baked into the screenshot.
+hl.layer_rule({
+    match = { namespace = "selection" },
+    no_anim = true,
+})
+
+hl.layer_rule({
+    match = { namespace = "hyprpicker" },
+    no_anim = true,
+})
+
 -- The presenting overlay redraws on every cursor sample; animating it in
 -- and out would fight with the ripples it draws.
 hl.layer_rule({

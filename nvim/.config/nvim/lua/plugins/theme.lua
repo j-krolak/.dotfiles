@@ -4,8 +4,7 @@ return {
   {
     "catppuccin/nvim",
     name = "catppuccin",
-    enabled = theme == "catppuccin",
-    lazy = false,
+    lazy = theme ~= "catppuccin",
     priority = 1000,
     config = function()
       require("catppuccin").setup({
@@ -41,8 +40,7 @@ return {
     end,
   }, {
   "scottmckendry/cyberdream.nvim",
-  enabled = theme == "cyberdream",
-  lazy = false,
+  lazy = theme ~= "cyberdream",
   priority = 1000,
   opts = {
     transparent = true,
@@ -69,8 +67,7 @@ return {
   end,
 }, {
   "sainnhe/everforest",
-  enabled = theme == "everforest",
-  lazy = false,
+  lazy = theme ~= "everforest",
   priority = 1000,
   config = function()
     vim.g.everforest_background = "medium"
@@ -82,8 +79,7 @@ return {
   end,
 }, {
   "rebelot/kanagawa.nvim",
-  enabled = theme == "kanagawa",
-  lazy = false,
+  lazy = theme ~= "kanagawa",
   priority = 1000,
   opts = { transparent = true },
   config = function(_, opts)
@@ -94,8 +90,7 @@ return {
   {
     "rose-pine/neovim",
     name = "rose-pine",
-    enabled = theme == "rose-pine",
-    lazy = false,
+    lazy = theme ~= "rose-pine",
     priority = 1000,
     opts = { styles = { transparency = true } },
     config = function(_, opts)
@@ -105,8 +100,7 @@ return {
   },
   {
     "Mofiqul/vscode.nvim",
-    enabled = theme == "vscode",
-    lazy = false,
+    lazy = theme ~= "vscode",
     priority = 1000,
     config = function()
       local function style()
@@ -132,8 +126,7 @@ return {
   },
   {
     "folke/tokyonight.nvim",
-    enabled = theme == "tokyonight",
-    lazy = false,
+    lazy = theme ~= "tokyonight",
     priority = 1000,
     opts = { transparent = true, styles = { sidebars = "transparent", floats = "transparent" } },
     config = function(_, opts)
@@ -142,9 +135,16 @@ return {
     end,
   },
   {
+    "folke/twilight.nvim",
+    opts = {
+      -- your configuration comes here
+      -- or leave it empty to use the default settings
+      -- refer to the configuration section below
+    }
+  },
+  {
     "projekt0n/github-nvim-theme",
-    lazy = false,
-    enabled = theme == "github-nvim-theme",
+    lazy = theme ~= "github-nvim-theme",
     priority = 1000,
     config = function()
       vim.cmd.colorscheme("github_dark_dimmed")

@@ -25,6 +25,10 @@ QtObject {
     // fixed spot. Same as TaskwarriorState.popupX.
     property real popupX: 0
 
+    // Do-not-disturb: notifications still land in the history, but no
+    // toast is shown. Resets on shell restart.
+    property bool muted: false
+
     readonly property NotificationServer server: NotificationServer {
         keepOnReload: true
         bodySupported: true
@@ -40,7 +44,7 @@ QtObject {
             // keepOnReload replays everything still in the history when
             // the config reloads - those have been seen already, so they
             // go straight to the panel without popping a toast again.
-            if (!notification.lastGeneration)
+            if (!notification.lastGeneration && !root.muted)
                 root.toasts.append({ notif: notification })
         }
     }

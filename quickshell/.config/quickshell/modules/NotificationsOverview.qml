@@ -80,6 +80,27 @@ PanelWindow {
         }
 
         Text {
+          id: muteToggle
+          anchors.right: clearAll.visible ? clearAll.left : parent.right
+          anchors.rightMargin: clearAll.visible ? 12 : 0
+          anchors.verticalCenter: title.verticalCenter
+          text: NotificationsState.muted ? "Unmute" : "Mute"
+          color: muteArea.containsMouse || NotificationsState.muted ? Theme.popupText : Theme.popupMuted
+          font.family: Theme.fontFamily
+          font.pixelSize: Theme.fontSize - 2
+
+          MouseArea {
+            id: muteArea
+            anchors.fill: parent
+            anchors.margins: -4
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: NotificationsState.muted = !NotificationsState.muted
+          }
+        }
+
+        Text {
+          id: clearAll
           anchors.right: parent.right
           anchors.verticalCenter: title.verticalCenter
           visible: overview.items.length > 0

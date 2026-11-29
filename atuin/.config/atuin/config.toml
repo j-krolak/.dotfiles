@@ -1,0 +1,4 @@
+invert = true
+style = "compact" # auto | full | compact (full pokazuje panel ze szczegółami)
+inline_height = 20 # okno w linii zamiast pełnego ekranu, wysokość w wierszach
+show_preview = true # podgląd długich, wieloliniowych komend

@@ -325,7 +325,7 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
           }
 
-          Markets {
+          Tray {
             anchors.verticalCenter: parent.verticalCenter
           }
 

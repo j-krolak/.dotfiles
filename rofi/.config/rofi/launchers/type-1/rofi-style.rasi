@@ -59,7 +59,7 @@ window {
     fullscreen:                  false;
     width:                       680px;
     x-offset:                    0px;
-    y-offset:                    -120px;
+    y-offset:                    0px;
 
     /* properties for all widgets */
     enabled:                     true;

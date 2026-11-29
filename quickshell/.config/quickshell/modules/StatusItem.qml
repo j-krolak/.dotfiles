@@ -19,6 +19,7 @@ Item {
     property int extraWidth: 0
 
     signal clicked()
+    signal rightClicked()
     signal wheel(var event)
 
     implicitWidth: row.implicitWidth + extraWidth + Theme.modulePadding * 2
@@ -65,7 +66,8 @@ Item {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.clicked()
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: e => e.button === Qt.RightButton ? root.rightClicked() : root.clicked()
         onWheel: e => root.wheel(e)
     }
 }

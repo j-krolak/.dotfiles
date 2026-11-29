@@ -18,7 +18,7 @@ hl.window_rule({
 
 hl.window_rule({
 	match = { pin = true },
-	border_color = "#3994bc",
+	border_color = "rgb(3994bc) rgb(3994bc)", -- active, inactive
 })
 
 -- Clients (kitty, ...) sometimes ask to be maximized on map; honoring it makes

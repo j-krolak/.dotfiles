@@ -16,9 +16,9 @@ hl.animation({ leaf = "fadeOut", enabled = true, speed = 2, bezier = "almostLine
 hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "macSmooth", style = "popin 90%" })
 hl.animation({ leaf = "layersOut", enabled = true, speed = 2.5, bezier = "quick", style = "popin 90%" })
 
-hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "macSmooth", style = "slide" })
+hl.animation({ leaf = "workspaces", enabled = false, speed = 4, bezier = "macSmooth", style = "slide" })
 
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspace", enabled = false, speed = 3, bezier = "easeOutQuint", style = "slidevert" })
 
 hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "easeOutQuint" })
 hl.animation({ leaf = "borderangle", enabled = false })

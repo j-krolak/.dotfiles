@@ -38,22 +38,22 @@ local keymaps = {
 
 	{
 		name = "Focus left",
-		keymap = "SUPER + SHIFT + H",
+		keymap = "SUPER + H",
 		action = hl.dsp.focus({ direction = "left" })
 	},
 	{
 		name = "Focus right",
-		keymap = "SUPER + SHIFT + L",
+		keymap = "SUPER + L",
 		action = hl.dsp.focus({ direction = "right" })
 	},
 	{
 		name = "Focus up",
-		keymap = "SUPER + SHIFT + K",
+		keymap = "SUPER + K",
 		action = hl.dsp.focus({ direction = "up" })
 	},
 	{
 		name = "Focus down",
-		keymap = "SUPER + SHIFT + J",
+		keymap = "SUPER + J",
 		action = hl.dsp.focus({ direction = "down" })
 	},
 

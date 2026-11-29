@@ -12,7 +12,6 @@ Singleton {
     function closeAll(except) {
         if (except !== "Calendar") CalendarState.visible = false
         if (except !== "Agents") AgentsState.visible = false
-        if (except !== "Markets") MarketsState.visible = false
         if (except !== "Battery") BatteryState.visible = false
         if (except !== "Notifications") NotificationsState.visible = false
         if (except !== "Power") PowerState.visible = false
