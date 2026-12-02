@@ -6,7 +6,7 @@ hl.config({
   general = {
     gaps_in       = 5,
     gaps_out      = 10,
-    border_size   = 1,
+    border_size   = 0,
 
     layout        = "dwindle",
     allow_tearing = false,
@@ -19,22 +19,23 @@ hl.config({
 
   decoration = {
     inactive_opacity = 1,
-    rounding = 12,
-    rounding_power = 4,
-    dim_inactive = true,
-    dim_strength = 0.06,
-    shadow = {
-      enabled        = true,
-      range          = 35,
-      render_power   = 3,
-      offset         = { 0, 12 },
-      color          = "rgba(00000080)",
-      color_inactive = "rgba(00000040)",
+    rounding         = 12,
+    rounding_power   = 4,
+    dim_inactive     = true,
+    dim_strength     = 0.06,
+    shadow           = {
+      enabled          = true,
+      inactive_enabled = false,
+      range            = 35,
+      render_power     = 3,
+      offset           = { 0, 9 },
+      color            = "rgba(3994bc0b)",
+      color_inactive   = "rgba(00000040)",
     },
-    wobble = {
+    wobble           = {
       enabled = true,
     },
-    blur = {
+    blur             = {
       enabled           = true,
       size              = 4,
       passes            = 2,
@@ -43,6 +44,7 @@ hl.config({
       brightness        = 1.0,
       new_optimizations = true,
       ignore_opacity    = true,
+      variant           = "drops",
     },
   },
 

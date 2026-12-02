@@ -264,6 +264,10 @@ PanelWindow {
               width: Math.min(implicitWidth, 200)
             }
 
+            WindowStats {
+              anchors.verticalCenter: parent.verticalCenter
+            }
+
             Text {
               id: titleIcon
               anchors.verticalCenter: parent.verticalCenter

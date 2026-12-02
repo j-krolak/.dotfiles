@@ -1,8 +1,10 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 13
 
+background-opacity-cells = true
+
 theme = IR Black
-background-opacity = 0.9
+background-opacity = 0.3
 background-blur = true
 window-padding-x = 12
 window-padding-y = 12
