@@ -58,7 +58,7 @@ return {
   },
   {
     "esmuellert/codediff.nvim",
-    dir = "~/projects/open-source/codediff.nvim",
+    -- dir = "~/projects/open-source/codediff.nvim",
     cmd = "CodeDiff",
     keys = {
       {
@@ -84,13 +84,15 @@ return {
     },
     opts = {
       history = {
-        position = "left",
         viemMode = "tree"
+      },
+      explorer = {
+        position = "bottom"
       },
       keymaps = {
         view = {
-          next_file = "<Tab>",
-          prev_file = "<S-Tab>",
+          next_file = "<C-j>",
+          prev_file = "<C-k>",
         },
       },
     },
