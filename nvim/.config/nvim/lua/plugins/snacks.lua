@@ -8,11 +8,26 @@ return {
 	"folke/snacks.nvim",
 	priority = 1000,
 	lazy = false,
+	init = function()
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "VeryLazy",
+			callback = function()
+				Snacks.toggle.dim():map("<leader>ud")
+			end,
+		})
+	end,
 	---@type snacks.Config
 	opts = {
 		bigfile = { enabled = true },
 		quickfile = { enabled = true },
 		dashboard = { enabled = true },
+		image = {
+			enabled = true,
+			doc = {
+				inline = false,
+				float = true,
+			},
+		},
 		indent = { enabled = true },
 		notifier = { enabled = true },
 		picker = { enabled = true },
@@ -56,6 +71,8 @@ return {
 		{ "<leader>bo", function() Snacks.bufdelete.other() end, desc = "Delete other buffers" },
 		{ "<leader>z", function() Snacks.zen() end, desc = "Toggle Zen Mode" },
 		{ "<leader>Z", function() Snacks.zen.zoom() end, desc = "Toggle Zoom" },
+		{ "<leader>.", function() Snacks.scratch() end, desc = "Toggle Scratch Buffer" },
+		{ "<leader>S", function() Snacks.scratch.select() end, desc = "Select Scratch Buffer" },
 		{ "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Next reference" },
 		{ "[[", function() Snacks.words.jump(-vim.v.count1) end, desc = "Prev reference" },
 		{

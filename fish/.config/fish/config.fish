@@ -1,9 +1,9 @@
-set -gx EDITOR nvim
 if set -q SSH_CONNECTION
     set -gx EDITOR vim
+else
+    set -gx EDITOR nvim
 end
 set -gx MANPAGER 'nvim +Man!'
-set -gx TERM xterm-256color
 
 # Qemu
 set -gx SDL_VIDEODRIVER wayland
@@ -56,6 +56,4 @@ if status is-interactive
     fnm env --use-on-cd --shell fish | source
 
     test -f /opt/miniconda3/etc/fish/conf.d/conda.fish; and source /opt/miniconda3/etc/fish/conf.d/conda.fish
-
 end
-

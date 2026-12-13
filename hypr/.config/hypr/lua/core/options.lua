@@ -37,14 +37,13 @@ hl.config({
     },
     blur             = {
       enabled           = true,
-      size              = 4,
+      size              = 2,
       passes            = 2,
       vibrancy          = 0.2,
       noise             = 0.02,
       brightness        = 1.0,
       new_optimizations = true,
       ignore_opacity    = true,
-      variant           = "drops",
     },
   },
 

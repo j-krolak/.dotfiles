@@ -4,7 +4,7 @@ return {
     event = "VeryLazy",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
-      -- theme defaults to "auto", which picks up catppuccin-mocha from the colorscheme
+      -- theme defaults to "auto", matching the active colorscheme
       sections = {
         lualine_c = {
           { "filename" },

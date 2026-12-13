@@ -1,7 +1,23 @@
 return {
   "nvim-neo-tree/neo-tree.nvim",
   branch = "v3.x",
-  lazy = false, -- Load immediately on startup
+  cmd = { "Neotree", "NeotreeDotnet", "NeotreeDotnetToggle", "NeotreeDotnetPanelToggle" },
+  keys = {
+    {
+      "<leader>e",
+      function()
+        require("neo-tree-dotnet").toggle_panel()
+      end,
+      desc = "Toggle Neo-tree panel (remember view)",
+    },
+    {
+      "<leader>E",
+      function()
+        require("neo-tree-dotnet").toggle()
+      end,
+      desc = "Neo-tree: files / .NET solution",
+    },
+  },
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-tree/nvim-web-devicons",
@@ -73,22 +89,7 @@ return {
             vim.opt_local.relativenumber = true
           end,
         },
-        {
-          event = "file_opened",
-          handler = function()
-            -- Auto close via command
-            -- require("neo-tree.command").execute({ action = "close" })
-          end
-        },
       },
     })
-
-    -- Keymap
-    vim.keymap.set('n', '<leader>e', function()
-      require('neo-tree-dotnet').toggle_panel()
-    end, { desc = 'Toggle Neo-tree panel (remember view)' })
-    vim.keymap.set('n', '<leader>E', function()
-      require('neo-tree-dotnet').toggle()
-    end, { desc = 'Neo-tree: files / .NET solution' })
   end,
 }

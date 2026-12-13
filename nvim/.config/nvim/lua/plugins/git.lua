@@ -80,11 +80,13 @@ return {
         end,
         desc = "CodeDiff: toggle",
       },
-      { "<leader>gh", "<cmd>CodeDiff history origin/main...HEAD --reverse<cr>", desc = "CodeDiff: file history" },
+      { "<leader>gh", "<cmd>CodeDiff history %<cr>",                            desc = "CodeDiff: file history" },
+      { "<leader>gh", ":CodeDiff history<cr>",                                  mode = "x",                     desc = "CodeDiff: history of selected lines" },
+      { "<leader>gH", "<cmd>CodeDiff history origin/main...HEAD --reverse<cr>", desc = "CodeDiff: branch history (origin/main..HEAD)" },
     },
     opts = {
       history = {
-        viemMode = "tree"
+        view_mode = "tree"
       },
       explorer = {
         position = "bottom"
@@ -97,14 +99,4 @@ return {
       },
     },
   },
-  {
-    "NeogitOrg/neogit",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "folke/snacks.nvim",
-    },
-    keys = {
-      { "<leader>ng", "<cmd>Neogit<cr>", desc = "Open neogit" }
-    }
-  }
 }

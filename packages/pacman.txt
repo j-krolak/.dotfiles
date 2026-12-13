@@ -54,7 +54,7 @@ hyprpicker
 hyprpolkitagent
 imagemagick
 jq
-ghostty
+kitty
 lazygit
 less
 libva-utils

@@ -8,24 +8,27 @@ return {
 			require('nvim-treesitter').setup()
 
 			local want = { "c", "c_sharp", "bash", "regex", "javascript", "typescript", "lua", "vim", "vimdoc", "query",
-				"markdown", "markdown_inline", "kotlin", "rust", "toml" }
+				"markdown", "markdown_inline", "kotlin", "rust", "toml", "typst" }
 			local have = require('nvim-treesitter.config').get_installed()
 			local todo = vim.iter(want):filter(function(p)
 				return not vim.tbl_contains(have, p)
 			end):totable()
 			require('nvim-treesitter').install(todo)
+			vim.treesitter.language.register("c_sharp", { "cs", "csharp" })
 
 			vim.api.nvim_create_autocmd('FileType', {
 				callback = function()
-					pcall(vim.treesitter.start)
-					vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					if pcall(vim.treesitter.start) then
+						vim.wo[0][0].foldmethod = "expr"
+						vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+						vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					end
 				end,
 			})
 		end,
 	},
 	{
 		"nvim-treesitter/nvim-treesitter-context",
-		-- highlights come from catppuccin's treesitter_context integration
 		opts = {
 			multiline_threshold = 1, -- collapse each context to a single line (IDE-like)
 		},

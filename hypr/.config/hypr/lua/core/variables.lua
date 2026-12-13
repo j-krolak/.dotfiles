@@ -16,7 +16,7 @@ return {
   },
 
   programs = {
-    terminal = "ghostty",
+    terminal = "kitty",
     browser  = "zen-browser",
     editor   = "code",
     files    = "dolphin",

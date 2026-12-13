@@ -20,6 +20,8 @@ vim.wo.signcolumn = "yes"
 vim.opt.list = true
 vim.opt.listchars = vim.opt.listchars + "space:·"
 
+vim.o.foldmethod = "indent"
+vim.o.foldtext = ""
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
